@@ -34,6 +34,8 @@ public class SetupActivity extends Activity implements VistaSetupView.Host {
             mRows[row] = uri;
             mView.setRow(row, displayName(uri));
         }
+        String inUse = GameActivity.driverName(this);      // an update's rebuild: show the driver in use, not "system"
+        if (inUse != null) mView.setCurrentDriver(inUse);
         if (SetupRunner.gameLibrary(this).isFile())
             mView.setNote("The app was updated: the game is built again from your disc.");
         mView.requestFocus();
@@ -109,6 +111,8 @@ public class SetupActivity extends Activity implements VistaSetupView.Host {
         SetupRunner.Choice ch = new SetupRunner.Choice();
         ch.disc = mRows[0];
         ch.driver = mView.driverFromFile() ? mDriver : null;
+        if (ch.driver == null && mView.systemPicked())       // back to the system driver from a Turnip in use
+            new java.io.File(GameActivity.turnipDir(this), "driver.txt").delete();
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         mRunner = new SetupRunner(this, ch, new SetupRunner.Listener() {
             @Override public void step(String text, float f) { runOnUiThread(() -> mView.progress(text, f)); }

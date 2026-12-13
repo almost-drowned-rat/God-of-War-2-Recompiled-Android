@@ -4,12 +4,29 @@
   "wikidata": "Q2252689",
   "system": "PS2",
   "type": "recomp",
+  "project": "God of War II Recompiled - Android",
+  "status": "beta",
+  "targets": ["Android"],
   "original": [
     { "region": "Europe", "serial": "SCES-54206" }
   ],
-  "project": "God of War II Recompiled",
-  "status": "beta",
-  "targets": ["Windows"],
   "toolchain": "ps2recomp-option-p",
-  "approach": "Static recompilation of the player's own disc on the first start, Vulkan renderer"
+  "approach": "Static recompilation of the player's own disc on the device at the first start, Vulkan renderer",
+  "maintainers": [
+    {
+      "name": "almost-drowned-rat",
+      "link": "https://github.com/almost-drowned-rat"
+    }
+  ],
+  "links": [
+    {
+      "label": "God of War II Recompiled (Windows / Linux)",
+      "url": "https://github.com/almost-drowned-rat/God-of-War-2-Recompiled"
+    },
+    {
+      "label": "ps2recomp-option-p toolkit",
+      "url": "https://github.com/almost-drowned-rat/ps2recomp-option-p"
+    }
+  ],
+  "notes": "Android version of God of War II Recompiled (Europe/PAL disc). Open beta: not yet a steady 60 FPS; a Turnip driver is required on Snapdragon. Made with AI assistance."
 }

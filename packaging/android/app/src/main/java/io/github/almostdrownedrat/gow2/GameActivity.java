@@ -839,7 +839,7 @@ public class GameActivity extends SDLActivity {
         Log.i(TAG, "[SAVES] import applied (old memory card in " + bdir + ")");
     }
 
-    // ---- Logs: the game's own (<ext>/data/logs/gow2.log, the runs before as gow2.1.log, gow2.2.log) and the
+    // ---- Logs: the game's own (<ext>/data/logs/*.log, the runs before as *.1.log, *.2.log) and the
     // app's run logs (Orta 2026-11-19: every start runs `logcat --pid` of this process into
     // <files>/data/logs/run_<stamp>.txt, written as it goes, so a crash keeps everything up to it; the newest LOG_KEEP
     // runs stay). Export log writes the chosen one, or all of them, with the device / driver lines on top.
@@ -859,7 +859,8 @@ public class GameActivity extends SDLActivity {
     }
 
     private File[] gameLogs() {
-        File[] r = gameLogDir(this).listFiles((dir, n) -> n.startsWith("gow2") && n.endsWith(".log"));
+        // every game log in data/logs: the toolkit (acf8429) still names it after ZOE on Android (zoe_us.log)
+        File[] r = gameLogDir(this).listFiles((dir, n) -> n.endsWith(".log") && !n.equals("setup.log"));
         if (r == null) return new File[0];
         java.util.Arrays.sort(r, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));   // newest first
         return r;
