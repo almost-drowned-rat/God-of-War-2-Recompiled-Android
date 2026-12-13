@@ -9,9 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/almost-drowned-rat/God-of-War-2-Recompiled-Android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/almost-drowned-rat/God-of-War-2-Recompiled-Android?include_prereleases&label=release"></a>
   <a href="https://github.com/almost-drowned-rat/God-of-War-2-Recompiled/releases/latest"><img alt="PC" src="https://img.shields.io/github/v/release/almost-drowned-rat/God-of-War-2-Recompiled?include_prereleases&label=pc"></a>
-  <img alt="Open beta" src="https://img.shields.io/badge/status-open%20beta-orange">
+  <img alt="In development" src="https://img.shields.io/badge/status-in%20development-orange">
   <img alt="Android 10+ arm64" src="https://img.shields.io/badge/platform-Android%2010%2B%20arm64-informational">
   <img alt="Vulkan 1.1+" src="https://img.shields.io/badge/renderer-Vulkan%201.1%2B-red">
   <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-green"></a>
@@ -33,8 +32,9 @@ static recompilation of *God of War II* (PlayStation 2, Europe/PAL, SCES-54206).
 image, the game is translated and compiled **on your device** once, and then it plays - with a gamepad, a handheld's
 own controls or touch buttons.
 
-> **Open beta - 60 FPS is not possible yet.** The game runs, but not yet at a steady 60 FPS on Android: in heavy
-> scenes it drops below full speed. Making it faster on ARM is the next big step. Expect bugs - reports are welcome.
+> **In development - no release yet.** The game runs on Android, but still far too slowly: in fights about 13 FPS
+> and 20 % of the game's speed on a Snapdragon 8 Gen 2. Making it faster on ARM is the next big step; the first APK
+> comes when it plays well.
 
 > **A Turnip driver is required.** With the phone's own Adreno driver the screen stays black. Use the app with a
 > **Turnip** driver (Mesa's open Vulkan driver for Adreno GPUs) - tested with **purple-turnip T30**
@@ -66,7 +66,9 @@ own controls or touch buttons.
 
 ## Play in three steps
 
-1. **Download** [`GoW2-Recompiled-Android.apk`](https://github.com/almost-drowned-rat/God-of-War-2-Recompiled-Android/releases/latest/download/GoW2-Recompiled-Android.apk) from the [latest release](https://github.com/almost-drowned-rat/God-of-War-2-Recompiled-Android/releases/latest) and install it.
+*No APK yet - see* Status. Once released:
+
+1. **Download** the APK from this repository's releases and install it.
 2. **Start the app, pick your disc image** - *God of War II* (Europe/PAL, SCES-54206) as `.iso` or `.chd` - **and a Turnip driver**.
 3. **Tap Install and wait once** - about 10 minutes on a Snapdragon 8 Gen 2 - then tap **Play**. Every later start goes straight into the game.
 
@@ -74,21 +76,17 @@ own controls or touch buttons.
 
 ## Status
 
-**v0.1.0 - open beta.** The first Android version. Based on
+**In development, no release yet.** Built from
 [God of War II Recompiled v0.5.2](https://github.com/almost-drowned-rat/God-of-War-2-Recompiled/releases/tag/v0.5.2)
 (Windows / Linux) and the toolkit [ps2recomp-option-p](https://github.com/almost-drowned-rat/ps2recomp-option-p)
-`acf8429`, plus the Android parts (setup screen, touch buttons, BACK menu, graphics driver). The app has its own
-version numbers; every release names the PC version it is based on.
-
-**60 FPS is not possible yet.** On ARM some of the PC port's fast paths are still missing, so the game drops below
-full speed in heavy scenes. Lower the render resolution (RECOMP OPTIONS > DISPLAY) if the graphics chip is the limit.
-
-Updates install over the previous version and keep your saves. To get them automatically, add this repository to
-[Obtainium](https://github.com/ImranR98/Obtainium) (`https://github.com/almost-drowned-rat/God-of-War-2-Recompiled-Android`).
+`acf8429`, plus the Android parts (setup screen, touch buttons, BACK menu, graphics driver). Everything works - the
+setup, the title screen, the game - but it is too slow to release: on ARM some of the PC port's fast paths are still
+missing. The app will have its own version numbers, starting at 0.1.0; every release will name the PC version it is
+based on.
 
 | Device | Chip / GPU | Driver | Result |
 |---|---|---|---|
-| AYN Odin 2 Portal (Android 13) | Snapdragon 8 Gen 2 / Adreno 740 | purple-turnip T30 | runs; first start ~10 min; not yet a steady 60 FPS |
+| AYN Odin 2 Portal (Android 13) | Snapdragon 8 Gen 2 / Adreno 740 | purple-turnip T30 | first start ~10 min; title screen 60 FPS; fights ~13 FPS, ~20 % speed |
 | AYN Odin 2 Portal (Android 13) | Snapdragon 8 Gen 2 / Adreno 740 | the system driver | black screen |
 
 ## Requirements
@@ -142,7 +140,7 @@ only makes the first start slower.
 | "Not enough free storage" | free the amount the message names, or use an `.iso` instead of a `.chd` (needs less room) |
 | The setup stops with "... failed" | the message names the step; `files/data/logs/setup.log` (see *Your files*) has the details - please open an issue with it |
 | Black screen in the game | choose a Turnip driver (BACK > Graphics driver); the system driver shows no picture |
-| Slow in heavy scenes | expected in this beta; a lower render resolution helps when the graphics chip is the limit |
+| Slow in fights | known: the Android version is still too slow (see *Status*) |
 
 ## Building from source
 
