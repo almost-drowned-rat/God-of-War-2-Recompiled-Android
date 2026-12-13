@@ -144,6 +144,8 @@ only makes the first start slower.
 
 ## Building from source
 
+Step by step: **[BUILDING.md](BUILDING.md)**.
+
 - The app: `packaging/android` (Gradle; `jni/` holds the app's native parts: the Vulkan driver loader shim, the touch
   pad, and the small launchers for the on-device Python, linker and the game's disc unpacker).
 - The first-start kit inside the APK (`assets/setup`): made by `packaging/android/make_setup_assets.py` from the PC
