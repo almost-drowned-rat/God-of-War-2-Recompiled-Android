@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the icon's own background (the dark red of the PC icon's tile) -->
+    <color name="ic_launcher_bg">#3C0909</color>
+</resources>

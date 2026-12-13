@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// -Psdl3Src=<SDL3 source: its Java side>  -PoutDir=<build folder outside the repo>  -PprebuiltLibs=<lib folder:
+// arm64-v8a/libSDL3.so, libmain.so ...>  [-PassetsDir=...]  [-PreleaseStore=<jks> -PreleasePassFile=<pass>]
+def sdl3Src = project.findProperty('sdl3Src')
+if (sdl3Src == null) throw new GradleException('pass -Psdl3Src=<SDL3 source>')
+def outDir = project.findProperty('outDir')
+if (outDir == null) throw new GradleException('pass -PoutDir=<build folder outside the repo>')
+layout.buildDirectory = file("${outDir}/app")
+
+android {
+    namespace = 'io.github.almostdrownedrat.gow2'
+    compileSdk = 36
+    ndkVersion = '30.0.16248370'
+    defaultConfig {
+        applicationId = 'io.github.almostdrownedrat.gow2'
+        minSdk = 29
+        targetSdk = 36
+        versionCode = 1     // 1: 0.1.0, the first APK (release key gow2-release.jks; God of War II v0.5.2; own numbering)
+        versionName = '0.1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    sourceSets {
+        main {
+            java.srcDirs += ["${sdl3Src}/android-project/app/src/main/java"]
+            if (project.findProperty('prebuiltLibs')) jniLibs.srcDirs += [project.findProperty('prebuiltLibs')]
+            if (project.findProperty('assetsDir')) assets.srcDirs += [project.findProperty('assetsDir')]
+        }
+    }
+    def relStore = project.findProperty('releaseStore')
+    def relPass = project.findProperty('releasePassFile')
+    signingConfigs {
+        if (relStore && relPass) {
+            release {
+                storeFile = file(relStore)
+                storePassword = file(relPass).text.trim()
+                keyAlias = project.findProperty('releaseAlias') ?: 'gow2'
+                keyPassword = file(relPass).text.trim()
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (relStore && relPass) signingConfig = signingConfigs.release
+        }
+    }
+    packaging {
+        jniLibs { useLegacyPackaging = true }       // extracted: the setup's programs are exec()d from there
+    }
+    // the setup kit's zips stored as they are (SetupRunner reads their length for the progress bar)
+    androidResources { noCompress += ['zip'] }
+    lint { abortOnError = false }
+}
