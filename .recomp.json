@@ -10,7 +10,7 @@
   "original": [
     { "region": "Europe", "serial": "SCES-54206" }
   ],
-  "toolchain": "ps2recomp-option-p",
+  "toolchain": "Option-P",
   "approach": "Static recompilation of the player's own disc on the device at the first start, Vulkan renderer",
   "maintainers": [
     {
@@ -24,8 +24,8 @@
       "url": "https://github.com/almost-drowned-rat/God-of-War-2-Recompiled"
     },
     {
-      "label": "ps2recomp-option-p toolkit",
-      "url": "https://github.com/almost-drowned-rat/ps2recomp-option-p"
+      "label": "Option-P toolkit",
+      "url": "https://github.com/almost-drowned-rat/Option-P"
     }
   ],
   "notes": "Android version of God of War II Recompiled (Europe/PAL disc). In development, no release yet: still too slow on ARM (fights ~13 FPS on a Snapdragon 8 Gen 2); a Turnip driver is required on Snapdragon. Made with AI assistance."
